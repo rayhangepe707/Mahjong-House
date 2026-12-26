@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "196853184089",
+    "project_id": "mahjong-house-4b9de",
+    "storage_bucket": "mahjong-house-4b9de.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:196853184089:android:c58ff5ff609a2dcee82348",
+        "android_client_info": {
+          "package_name": "dev.appmob.mahjong.mahjong_house"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDcG_h7BIQKPBaF26Ma6h05wxR4pb8CtC8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
