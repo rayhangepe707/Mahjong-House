@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Meja - Warkop Mahjong House</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f1ea; color: #1f2421; margin: 0; padding: 24px; }
+    .header { max-width: 900px; margin: 0 auto 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; background: #fff; }
+    .brand h1 { margin: 0; font-size: 20px; color: #1b4332; }
+    .brand p { margin: 2px 0 0; font-size: 13px; color: #57534e; }
+    .print-btn { background: #1b4332; color: #fff; border: none; padding: 10px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .print-btn:hover { background: #2d6a4f; }
+    .grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card { background: #fff; border: 2px solid #1b4332; border-radius: 20px; padding: 20px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.06); break-inside: avoid; }
+    .card-logo { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; margin: 0 auto 8px; background: #fff; border: 1px solid #e7e5e4; }
+    .card-logo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); }
+    .card h2 { margin: 4px 0 2px; font-size: 18px; color: #1b4332; }
+    .card .area { font-size: 12px; color: #78716c; margin-bottom: 14px; }
+    .qr-box { background: #fff; padding: 10px; border-radius: 14px; display: inline-block; border: 1px solid #e7e5e4; }
+    .qr-box img { display: block; width: 180px; height: 180px; }
+    .code { margin-top: 10px; font-size: 12px; font-weight: 700; color: #1b4332; letter-spacing: 1px; background: #ecfdf5; display: inline-block; padding: 4px 10px; border-radius: 8px; }
+    .hint { margin-top: 8px; font-size: 11px; color: #78716c; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <img src="logo.jpg" alt="Mahjong House" />
+      <div>
+        <h1>QR Code Meja — Warkop Mahjong House</h1>
+        <p>Scan menggunakan aplikasi Warkop Mahjong House untuk pesan langsung dari meja</p>
+      </div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ Cetak / Print QR</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-logo"><img src="logo.jpg" alt="Logo" /></div>
+      <h2>Meja 01</h2>
+      <div class="area">Warkop Mahjong House</div>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http%3A%2F%2F192.168.1.38%3A5173%2F%3Ftable%3DMEJA-01" alt="QR MEJA-01" />
+      </div>
+      <div><span class="code">MEJA-01</span></div>
+      <div class="hint">Scan QR untuk memesan di Meja 01</div>
+    </div>
+
+    <div class="card">
+      <div class="card-logo"><img src="logo.jpg" alt="Logo" /></div>
+      <h2>Meja 02</h2>
+      <div class="area">Warkop Mahjong House</div>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http%3A%2F%2F192.168.1.38%3A5173%2F%3Ftable%3DMEJA-02" alt="QR MEJA-02" />
+      </div>
+      <div><span class="code">MEJA-02</span></div>
+      <div class="hint">Scan QR untuk memesan di Meja 02</div>
+    </div>
+
+    <div class="card">
+      <div class="card-logo"><img src="logo.jpg" alt="Logo" /></div>
+      <h2>Meja 03</h2>
+      <div class="area">Warkop Mahjong House</div>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http%3A%2F%2F192.168.1.38%3A5173%2F%3Ftable%3DMEJA-03" alt="QR MEJA-03" />
+      </div>
+      <div><span class="code">MEJA-03</span></div>
+      <div class="hint">Scan QR untuk memesan di Meja 03</div>
+    </div>
+
+    <div class="card">
+      <div class="card-logo"><img src="logo.jpg" alt="Logo" /></div>
+      <h2>Meja 04</h2>
+      <div class="area">Warkop Mahjong House</div>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http%3A%2F%2F192.168.1.38%3A5173%2F%3Ftable%3DMEJA-04" alt="QR MEJA-04" />
+      </div>
+      <div><span class="code">MEJA-04</span></div>
+      <div class="hint">Scan QR untuk memesan di Meja 04</div>
+    </div>
+
+    <div class="card">
+      <div class="card-logo"><img src="logo.jpg" alt="Logo" /></div>
+      <h2>Meja 05</h2>
+      <div class="area">Warkop Mahjong House</div>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http%3A%2F%2F192.168.1.38%3A5173%2F%3Ftable%3DMEJA-05" alt="QR MEJA-05" />
+      </div>
+      <div><span class="code">MEJA-05</span></div>
+      <div class="hint">Scan QR untuk memesan di Meja 05</div>
+    </div>
+
+    <div class="card">
+      <div class="card-logo"><img src="logo.jpg" alt="Logo" /></div>
+      <h2>Meja 06</h2>
+      <div class="area">Warkop Mahjong House</div>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http%3A%2F%2F192.168.1.38%3A5173%2F%3Ftable%3DMEJA-06" alt="QR MEJA-06" />
+      </div>
+      <div><span class="code">MEJA-06</span></div>
+      <div class="hint">Scan QR untuk memesan di Meja 06</div>
+    </div>
+
+    <div class="card">
+      <div class="card-logo"><img src="logo.jpg" alt="Logo" /></div>
+      <h2>Take Away</h2>
+      <div class="area">Pesan Bungkus</div>
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=http%3A%2F%2F192.168.1.38%3A5173%2F%3Ftable%3DTAKEAWAY" alt="QR TAKEAWAY" />
+      </div>
+      <div><span class="code">TAKEAWAY</span></div>
+      <div class="hint">Scan QR untuk pesanan Take Away</div>
+    </div>
+  </div>
+</body>
+</html>

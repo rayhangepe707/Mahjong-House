@@ -1,0 +1,119 @@
+{
+  "orders": [
+    {
+      "id": "MH-1978",
+      "tableNumber": "Meja 01",
+      "items": [
+        {
+          "item": {
+            "id": "kopi-es",
+            "name": "Kopi Es",
+            "description": "Kopi hitam dingin segar dengan es batu.",
+            "price": 10000,
+            "category": "Kopi & Espresso",
+            "image": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=400&q=80"
+          },
+          "quantity": 1,
+          "sugarLevel": "No Sugar",
+          "iceLevel": "Normal"
+        },
+        {
+          "item": {
+            "id": "kopi-ovaltine",
+            "name": "Kopi Ovaltine",
+            "description": "Kopi warkop dengan campuran cokelat malt Ovaltine.",
+            "price": 15000,
+            "category": "Kopi & Espresso",
+            "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80"
+          },
+          "quantity": 1,
+          "sugarLevel": "Normal",
+          "iceLevel": "Normal"
+        }
+      ],
+      "total": 26250,
+      "paymentMethod": "QRIS",
+      "status": "Diproses",
+      "createdAt": "22.53"
+    },
+    {
+      "id": "MH-1651",
+      "tableNumber": "Meja 01",
+      "items": [
+        {
+          "item": {
+            "id": "kopi-susu",
+            "name": "Kopi Susu",
+            "description": "Perpaduan kopi warkop dan susu kental manis yang creamy.",
+            "price": 12000,
+            "category": "Kopi & Espresso",
+            "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80",
+            "popular": true,
+            "tileSymbol": "發"
+          },
+          "quantity": 1,
+          "sugarLevel": "Less Sugar",
+          "iceLevel": "Normal"
+        },
+        {
+          "item": {
+            "id": "capuccino",
+            "name": "Capuccino",
+            "description": "Capuccino creamy dengan taburan cokelat bubuk di atasnya.",
+            "price": 13000,
+            "category": "Kopi & Espresso",
+            "image": "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=400&q=80",
+            "popular": true,
+            "tileSymbol": "白"
+          },
+          "quantity": 1,
+          "sugarLevel": "Normal",
+          "iceLevel": "Normal"
+        }
+      ],
+      "total": 26250,
+      "paymentMethod": "Cashier",
+      "status": "Diterima",
+      "createdAt": "22.48"
+    },
+    {
+      "id": "MH-8761",
+      "tableNumber": "Meja 01",
+      "items": [
+        {
+          "item": {
+            "id": "kopi-hitam",
+            "name": "Kopi Hitam",
+            "description": "Kopi hitam klasik warkop dengan aroma sangrai yang kuat.",
+            "price": 8000,
+            "category": "Kopi & Espresso",
+            "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80",
+            "tileSymbol": "中"
+          },
+          "quantity": 1,
+          "sugarLevel": "Normal",
+          "iceLevel": "Normal"
+        },
+        {
+          "item": {
+            "id": "kopi-susu",
+            "name": "Kopi Susu",
+            "description": "Perpaduan kopi warkop dan susu kental manis yang creamy.",
+            "price": 12000,
+            "category": "Kopi & Espresso",
+            "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80",
+            "popular": true,
+            "tileSymbol": "發"
+          },
+          "quantity": 1,
+          "sugarLevel": "Normal",
+          "iceLevel": "Normal"
+        }
+      ],
+      "total": 21000,
+      "paymentMethod": "QRIS",
+      "status": "Siap Disajikan",
+      "createdAt": "22.38"
+    }
+  ]
+}

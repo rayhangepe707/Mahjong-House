@@ -1,0 +1,18 @@
+# Node / Vite
+node_modules/
+dist/
+*.log
+
+# Capacitor Android wrapper
+/android/
+
+# Flutter build & tool caches
+mahjong_house/build/
+mahjong_house/.dart_tool/
+mahjong_house/android/.gradle/
+mahjong_house/android/local.properties
+
+# Secrets & Keystores
+*.jks
+key.properties
+*.zip
