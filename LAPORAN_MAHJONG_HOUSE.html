@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Proyek Akhir - Warkop Mahjong House</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+    body { max-width: 820px; margin: 0 auto; padding: 28px; color: #1f2937; line-height: 1.55; background: #fff; }
+    .print-bar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+    .print-btn { background: #1b4332; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    header { display: flex; align-items: center; gap: 16px; border-bottom: 3px solid #1b4332; padding-bottom: 14px; margin-bottom: 20px; }
+    header img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; border: 1px solid #d1d5db; }
+    h1 { margin: 0; font-size: 21px; color: #1b4332; }
+    .subtitle { margin: 4px 0 0; font-size: 13px; color: #4b5563; }
+    h2 { font-size: 15px; color: #1b4332; border-left: 4px solid #1b4332; padding-left: 10px; margin: 22px 0 10px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 12.5px; }
+    th, td { border: 1px solid #d1d5db; padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: #ecfdf5; color: #1b4332; font-weight: 700; }
+    pre { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 11.5px; overflow-x: auto; }
+    .ss-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
+    .ss-box { border: 1.5px dashed #9ca3af; border-radius: 10px; padding: 24px 10px; text-align: center; font-size: 11.5px; color: #6b7280; background: #f9fafb; }
+    @media print {
+      body { padding: 0; }
+      .print-bar { display: none; }
+      h2 { break-after: avoid; }
+      table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <button class="print-btn" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+  </div>
+
+  <header>
+    <img src="public/logo.jpg" alt="Logo Mahjong House" />
+    <div>
+      <h1>LAPORAN PROYEK AKHIR APLIKASI MOBILE</h1>
+      <p class="subtitle">Warkop Mahjong House — Sistem Pemesanan QR & Aplikasi Mobile Kasir UMKM<br/>Aplikasi Mobile (DIF61144) &amp; Praktikum Aplikasi Mobile (DIF61145)</p>
+    </div>
+  </header>
+
+  <h2>1. Identitas Proyek</h2>
+  <table>
+    <tr><th style="width:28%">Nama Aplikasi</th><td>Warkop Mahjong House</td></tr>
+    <tr><th>Tema &amp; Target UMKM</th><td>Aplikasi Mobile Kasir &amp; Pemesanan QR Meja — UMKM Warkop Mahjong House</td></tr>
+    <tr><th>Nama Mahasiswa / NIM</th><td><em>(Isi Nama Lengkap &amp; NIM Anda)</em></td></tr>
+    <tr><th>Link Repositori Git</th><td><em>(Isi URL Repositori GitHub Anda)</em></td></tr>
+  </table>
+
+  <h2>2. Deskripsi Singkat &amp; Target Pengguna</h2>
+  <p style="font-size:13px;">
+    <strong>Warkop Mahjong House</strong> dirancang untuk mempermudah operasional UMKM warkop/kafe. Pelanggan cukup memindai QR Code di meja (Meja 01–06 atau Take Away) memakai kamera bawaan HP untuk membuka Web App pemesanan tanpa perlu menginstal aplikasi. Pesanan pelanggan langsung masuk secara <em>real-time</em> ke Aplikasi Mobile Flutter yang digunakan oleh Kasir (dengan login Firebase Authentication) untuk diproses dan diperbarui statusnya.
+  </p>
+
+  <h2>3. Peta Halaman &amp; Alur Navigasi</h2>
+  <pre>AuthGate (Firebase authStateChanges)
+ ├── Belum Login ──► LoginPage (Login / Daftar Email &amp; Password)
+ └── Sudah Login ──► HomePage (37 Menu REST API, Search, Filter Kategori)
+                      ├── Tap MenuCard (Hero) ──► DetailPage (Constructor MenuItem, Simpan SQLite)
+                      ├── Tap "Pesanan Masuk" ──► CashierOrdersPage (Antrean Live &amp; Update Status)
+                      └── Tap Ikon Profil     ──► ProfilePage (Mode Gelap, Meja Aktif, SQLite, Logout)</pre>
+
+  <h2>4. Tabel Pemenuhan Fitur Wajib (W1–W9)</h2>
+  <table>
+    <tr><th>Kode</th><th>Fitur</th><th>File Utama</th><th>Ringkasan Implementasi</th></tr>
+    <tr><td>W1</td><td>Navigasi &amp; Passing Data</td><td><code>home_page.dart</code>, <code>detail_page.dart</code></td><td>5 halaman utama; objek <code>MenuItem</code> dikirim melalui constructor ke <code>DetailPage</code>.</td></tr>
+    <tr><td>W2</td><td>List, Gambar, Aset &amp; Font</td><td><code>menu_card.dart</code>, <code>main.dart</code></td><td><code>ListView.builder</code>, <code>Image.network</code> (<code>loadingBuilder</code> &amp; <code>errorBuilder</code>), logo lokal, font <code>Plus Jakarta Sans</code>.</td></tr>
+    <tr><td>W3</td><td>State Bersama (Provider)</td><td><code>menu_provider.dart</code></td><td><code>MenuProvider</code> (<code>ChangeNotifier</code>) dipakai di 4 widget dengan <code>context.watch</code> &amp; <code>context.read</code>.</td></tr>
+    <tr><td>W4</td><td>Integrasi REST API</td><td><code>api_service.dart</code>, <code>menu_item.dart</code></td><td><code>fromJson</code>, cek <code>statusCode</code>, <code>timeout(10s)</code>, 4 state (loading, loaded, empty, error + Coba Lagi).</td></tr>
+    <tr><td>W5</td><td>Penyimpanan Lokal</td><td><code>database_service.dart</code></td><td><code>shared_preferences</code> (Mode Gelap, Meja Aktif) &amp; <code>sqflite</code> (insert, get, delete <code>saved_orders</code>).</td></tr>
+    <tr><td>W6</td><td>Animasi &amp; Gesture</td><td><code>menu_card.dart</code>, <code>profile_page.dart</code></td><td><code>Hero</code> antarhalaman, <code>AnimatedContainer</code>, <code>RefreshIndicator</code>, dan <code>Dismissible</code> (swipe-to-delete).</td></tr>
+    <tr><td>W7</td><td>Autentikasi Firebase</td><td><code>auth_service.dart</code>, <code>login_page.dart</code></td><td>Registrasi, login, logout Email/Password, pesan error Bahasa Indonesia, <code>authStateChanges</code>.</td></tr>
+    <tr><td>W8</td><td>Pengujian &amp; Analyze</td><td><code>test/widget_test.dart</code></td><td>2 Unit Test + 2 Widget Test (MockClient &amp; FakeService) lulus; <code>flutter analyze</code> 0 error.</td></tr>
+    <tr><td>W9</td><td>APK Rilis</td><td><code>AndroidManifest.xml</code></td><td><code>app-release.apk</code> dengan ikon resmi Mahjong House &amp; izin <code>INTERNET</code> terpasang di HP.</td></tr>
+  </table>
+
+  <h2>5. Arsitektur &amp; Alur Data</h2>
+  <pre>Widget UI (HomePage / DetailPage / ProfilePage / CashierOrdersPage)
+   │  context.watch / context.read
+   ▼
+Provider (MenuProvider / ChangeNotifier)
+   ├──► MenuApiService  ──► REST API (GET /api/menu, GET /api/orders, PATCH /api/orders/:id)
+   ├──► DatabaseService ──► SQLite (mahjong_house.db / tabel saved_orders)
+   └──► SharedPreferences ─► is_dark_mode, active_table
+
+AuthGate / LoginPage ──► AuthService ──► Firebase Authentication (Email/Password)</pre>
+
+  <h2>6. Dokumentasi Layanan Luar (REST API &amp; Firebase)</h2>
+  <table>
+    <tr><th>Endpoint</th><th>Metode</th><th>Deskripsi</th></tr>
+    <tr><td><code>/api/menu</code></td><td>GET</td><td>Mengembalikan 37 item menu Warkop Mahjong House (JSON).</td></tr>
+    <tr><td><code>/api/orders</code></td><td>GET / POST</td><td>Membaca dan menyimpan pesanan pelanggan ke <code>server/db.json</code>.</td></tr>
+    <tr><td><code>/api/orders/:id</code></td><td>PATCH</td><td>Memperbarui status pesanan dari aplikasi Kasir secara <em>real-time</em>.</td></tr>
+  </table>
+  <pre>[
+  {
+    "id": "kopi-susu",
+    "name": "Kopi Susu",
+    "description": "Perpaduan kopi warkop dan susu kental manis yang creamy.",
+    "price": 12000,
+    "category": "Kopi &amp; Espresso",
+    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=400&amp;q=80"
+  }
+]</pre>
+
+  <h2>7. Skema Database Lokal (SQLite) &amp; SharedPreferences</h2>
+  <table>
+    <tr><th>Tabel / Penyimpanan</th><th>Kolom / Key</th><th>Tipe</th><th>Keterangan</th></tr>
+    <tr><td>SQLite: <code>saved_orders</code> (v1)</td><td><code>id, menuId, menuName, price, tableNumber, notes, createdAt</code></td><td>INTEGER, TEXT</td><td>Menyimpan pesanan lokal secara permanen</td></tr>
+    <tr><td>SharedPreferences</td><td><code>is_dark_mode</code></td><td>bool</td><td>Preferensi mode gelap/terang</td></tr>
+    <tr><td>SharedPreferences</td><td><code>active_table</code></td><td>String</td><td>Meja aktif (Meja 01–06 / Take Away)</td></tr>
+  </table>
+
+  <h2>8. Hasil Pengujian (flutter analyze &amp; flutter test)</h2>
+  <pre>$ flutter analyze
+Analyzing mahjong_house...
+No issues found!
+
+$ flutter test
+00:00 +0: Unit test: MenuItem.fromJson parses valid JSON
+00:00 +1: Unit test: MenuApiService handles HTTP 200 and HTTP 500
+00:00 +2: Widget test: HomePage displays menu items from fake API
+00:01 +3: Widget test: HomePage displays error state and retry button
+00:01 +4: All tests passed!</pre>
+
+  <h2>9. Dokumentasi Screenshot Aplikasi</h2>
+  <div class="ss-grid">
+    <div class="ss-box">Tempel Screenshot:<br/>Halaman Login &amp; Info Aplikasi</div>
+    <div class="ss-box">Tempel Screenshot:<br/>Beranda Menu &amp; Detail</div>
+    <div class="ss-box">Tempel Screenshot:<br/>Pesanan Masuk Kasir &amp; Profil</div>
+  </div>
+
+  <h2>10. Penggunaan AI &amp; Kendala</h2>
+  <p style="font-size:12.5px;">
+    <strong>Penggunaan AI:</strong> AI digunakan sebagai asisten pengembangan untuk perancangan struktur <code>Provider</code>, service REST API, integrasi SQLite &amp; Firebase Auth, penulisan unit/widget test, pembuatan QR Code meja, serta penyusunan dokumentasi.<br/>
+    <strong>Kendala:</strong> Saat berjalan secara lokal, perangkat pelanggan dan kasir perlu berada pada jaringan Wi-Fi yang sama dengan server API (<code>192.168.1.38:3001</code>). Ke depannya server dapat di-deploy ke cloud agar dapat diakses melalui jaringan internet publik.
+  </p>
+</body>
+</html>
