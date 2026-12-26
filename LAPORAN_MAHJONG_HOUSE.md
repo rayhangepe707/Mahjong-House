@@ -9,9 +9,9 @@
 | **Nama Aplikasi** | Warkop Mahjong House |
 | **Tema Proyek** | Aplikasi Mobile & Pemesanan QR untuk UMKM Kafe/Warkop |
 | **Mata Kuliah** | Aplikasi Mobile (DIF61144) & Praktikum Aplikasi Mobile (DIF61145) |
-| **Nama Mahasiswa** | *(Isi Nama Lengkap Anda)* |
-| **NIM** | *(Isi NIM Anda)* |
-| **Link Repositori Git** | *(Isi URL GitHub setelah push)* |
+| **Nama Mahasiswa** | Muhammad Rayhan Anugrah |
+| **NIM** | 2311533019 |
+| **Link Repositori Git** | https://github.com/rayhangepe707/Mahjong-House.git |
 
 ---
 

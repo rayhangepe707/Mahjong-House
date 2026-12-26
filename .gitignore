@@ -16,3 +16,4 @@ mahjong_house/android/local.properties
 *.jks
 key.properties
 *.zip
+*.apk
